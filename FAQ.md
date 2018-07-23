@@ -123,5 +123,29 @@ Entry.activityReporter.clear();
 ```
 위 코드는 activity 배열을 가져와 서버로 전송하고, 중복을 막기위해 저장된 데이터는 전송후 비우고 있습니다.
 
+## 엔트리 블록 전체 사용개수 출력하기
+```javascript
+Entry.container.objects_.reduce((count, object) => {
+  return object.script.getBlockList(true).length + count;
+}, 0);
+```
+위 코드와 같이 Entry.container의 objects_는 해당 작품의 전체 오브젝트를 가리킵니다.
+해당 오브젝트를 전체 돌면서 블록의 개수를 세서 결과값으로 추출가능합니다.
+
+## 엔트리 블록에서 사용하는 블록, 이미지, 소리 출력하기
+블록, 이미지, 소리 데이터는 오브젝트에 속해 있습니다.
+> 오브젝트에 포함된 요소
+> ["id", "name", "text", "objectType", "script", "pictures", "sounds", "lock", "isEditing", "selectedPicture", "scene", "rotateMethod", "entity", "clonedEntities", "_isContextMenuEnabled"]
+### 블록, 이미지, 소리 접근
+* script
+  * 블록 소스
+  * script.getBlockList() 함수로 블록 Object추출 가능
+* pictures
+  * 이미지 리스트
+* sounds
+  * 사운드 리스트
+
+Entry.container에서 전체 object접근이 가능하므로 전체 object를 돌면서 블록, 이미지, 사운드를 확인하면 사용 내용을 가져올수 있습니다.
+
 ## 기타 참고사항
 entryjs의 모든 컴포넌트는 직접 DOM을 생성하지만, 해당 DOM이 사용하는 css는 웹페이지에서 제공됩니다. 또한, entryjs는 다국어 지원을 위해 모든 텍스트는 Lang.xxx 라는 형태의 Javascript 변수를 이용해 치환되고 있으나 이부분이 entryjs에 포함되어 있지는 않습니다. 
